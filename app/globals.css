@@ -1,0 +1,408 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --night: #050b1c;
+  --blue: #a9c9ed;
+  --silver: #e3ebf8;
+  --white: #f8faff;
+  --muted: #b7c7df;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--night);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+.celestial-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 20px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(36, 65, 112, 0.35), transparent 55%),
+    radial-gradient(ellipse at 15% 10%, rgba(49, 79, 130, 0.18), transparent 40%),
+    linear-gradient(145deg, #080e20, #101c37 55%, #050916);
+}
+
+/* CIELO Y ESTRELLAS */
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.star {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(218, 235, 255, 0.9);
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* LUNA */
+
+.moon {
+  position: absolute;
+  top: 65px;
+  right: 11%;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: #f4f5ff;
+  box-shadow:
+    0 0 20px rgba(220, 235, 255, 0.8),
+    0 0 55px rgba(176, 207, 255, 0.45);
+  z-index: -1;
+}
+
+.moon::after {
+  content: "";
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  top: -12px;
+  left: 24px;
+  border-radius: 50%;
+  background: #101c37;
+}
+
+/* ESTRELLA FUGAZ */
+
+.shooting-star {
+  position: absolute;
+  top: 24%;
+  left: -120px;
+  width: 100px;
+  height: 2px;
+  transform: rotate(-35deg);
+  background: linear-gradient(90deg, transparent, #fff);
+  opacity: 0;
+  animation: shooting 9s linear infinite;
+}
+
+@keyframes shooting {
+  0%, 75% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+  78% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0;
+    transform: translate(120vw, 300px) rotate(-35deg);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* CONTENIDO */
+
+.page-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+}
+
+.scene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.appear {
+  animation: fadeIn 1s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TEXTOS */
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.main-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(65px, 12vw, 105px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -3px;
+  color: #f7f8ff;
+  text-shadow: 0 0 30px rgba(190, 215, 255, 0.18);
+}
+
+.main-title span {
+  display: block;
+  color: #b8d3f4;
+  font-style: italic;
+}
+
+.subtitle {
+  max-width: 540px;
+  margin: 32px auto;
+  color: #e0e8f5;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 2;
+  letter-spacing: 0.5px;
+}
+
+.decorative-stars {
+  color: #d9e9ff;
+  font-size: 25px;
+  letter-spacing: 12px;
+  margin: 15px 0 30px;
+  text-shadow: 0 0 15px #b5d4ff;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(35px, 7vw, 54px);
+  color: #e7efff;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.proposal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 9vw, 78px);
+  line-height: 1.05;
+  font-weight: 500;
+  color: #f5f7ff;
+  text-shadow: 0 0 30px rgba(185, 213, 255, 0.3);
+}
+
+/* BOTONES */
+
+.primary-button {
+  position: relative;
+  border: 1px solid rgba(225, 238, 255, 0.65);
+  border-radius: 50px;
+  padding: 17px 34px;
+  background: linear-gradient(135deg, #dceaff, #a9c8ec);
+  color: #14233e;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  cursor: pointer;
+  box-shadow:
+    0 0 20px rgba(170, 205, 255, 0.2),
+    inset 0 1px 5px rgba(255, 255, 255, 0.8);
+  transition: all 0.35s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 30px rgba(163, 199, 255, 0.35),
+    0 0 45px rgba(163, 199, 255, 0.2);
+  background: #f3f7ff;
+}
+
+.yes-button {
+  margin-top: 20px;
+  padding: 19px 38px;
+  font-size: 13px;
+  animation: softPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(169, 201, 237, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(169, 201, 237, 0.45);
+  }
+}
+
+.small-note {
+  margin-top: 28px;
+  color: #a9bad4;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 300;
+}
+
+/* CARTA */
+
+.letter-card {
+  width: 100%;
+  max-width: 620px;
+  padding: 38px 42px;
+  margin: 10px auto 30px;
+  border: 1px solid rgba(194, 218, 255, 0.22);
+  border-radius: 20px;
+  background: rgba(19, 34, 62, 0.58);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 15px 60px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.letter-card p {
+  color: #dce6f5;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 2.1;
+  margin-bottom: 20px;
+}
+
+.letter-signature {
+  color: #bcd8ff !important;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px !important;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+.final-signature {
+  color: #e3edff !important;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px !important;
+  line-height: 1.6 !important;
+  margin-top: 30px;
+}
+
+.final-decoration {
+  margin-top: 15px;
+  color: #c5ddff;
+  font-size: 28px;
+  letter-spacing: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .celestial-page {
+    padding: 85px 20px 55px;
+    min-height: 100svh;
+  }
+
+  .moon {
+    width: 65px;
+    height: 65px;
+    top: 35px;
+    right: 9%;
+  }
+
+  .moon::after {
+    width: 60px;
+    height: 60px;
+    left: 17px;
+    top: -8px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+  }
+
+  .main-title {
+    font-size: clamp(58px, 15vw, 82px);
+  }
+
+  .subtitle {
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 25px auto;
+  }
+
+  .proposal-title {
+    font-size: clamp(45px, 12vw, 65px);
+  }
+
+  .letter-card {
+    padding: 27px 22px;
+    border-radius: 16px;
+  }
+
+  .letter-card p {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .primary-button {
+    max-width: 100%;
+    padding: 16px 25px;
+    font-size: 11px;
+  }
+
+  .yes-button {
+    padding: 18px 25px;
+  }
+
+  .small-note {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
